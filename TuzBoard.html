@@ -567,6 +567,47 @@
     .lang-btn:hover:not(.active) { color: var(--text-muted); }
     .lang-sep { color: var(--border); font-size: 11px; user-select: none; }
 
+
+    /* ── TV GALLERY (TuzBoard: three spectator screens) ── */
+    .gx-stage--tv { padding: 0 12% 9% 0; }
+    .gx-tv { position: relative; }
+    .gx-tv-frame {
+      position: relative; padding: 9px 9px 13px; border-radius: 14px;
+      background: linear-gradient(180deg, #1c1f27, #0b0c10);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 50px 100px -40px rgba(0,0,0,.85), 0 20px 40px -24px rgba(0,0,0,.6);
+      transition: box-shadow .6s var(--ease-out);
+    }
+    .gx-tv-frame::after {
+      content: ''; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2.5px;
+      border-radius: 50%; background: rgba(var(--p1, 255,128,0), .8); box-shadow: 0 0 8px rgba(var(--p1, 255,128,0), .8);
+    }
+    .gx-tv-frame .gx-screen { aspect-ratio: 16 / 9; border-radius: 5px; }
+    .gx-tv-stand {
+      display: block; width: 18%; height: 16px; margin: 0 auto;
+      background: linear-gradient(180deg, #14161c, #08090c);
+      clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    }
+    .gx-tv + .gx-zoom { top: 20px; right: 20px; }
+    .gx-shot:hover .gx-tv-frame, .gx-shot.is-hl .gx-tv-frame { box-shadow: inset 0 0 0 1px rgba(232,192,122,.3), 0 60px 110px -40px rgba(0,0,0,.9), 0 0 60px -20px rgba(var(--p1, 255,128,0), .4); }
+    .gx-stage--tv .gx-tv-mini {
+      position: absolute; right: 0; bottom: 0; width: 38%;
+      opacity: 0; transition: opacity 1.1s var(--ease-out) .35s;
+      transform: translate3d(0, var(--py, 0px), 0);
+    }
+    .gx-stage.in .gx-tv-mini { opacity: 1; }
+    .gx-tv-mini .gx-tv { transform: translate3d(0, 70px, 0); transition: transform 1.6s var(--ease-out) .35s; }
+    .gx-stage.in .gx-tv-mini .gx-tv { transform: none; }
+    .gx-tv-mini .gx-tv-frame { padding: 6px 6px 10px; border-radius: 10px; }
+    .gx-tv-mini .gx-tv-stand { height: 11px; }
+    .gx-tv-mini .gx-zoom { top: 14px; right: 14px; }
+    @media (max-width: 900px) { .gx-stage--tv { padding: 0 14% 12% 0; } .gx-stage--tv .gx-tv-mini { width: 44%; } }
+    @media (max-width: 560px) {
+      .gx-stage--tv { padding: 0 10% 16% 0; }
+      .gx-stage--tv .gx-tv-mini { width: 50%; }
+      .gx-tv-frame { padding: 5px 5px 8px; border-radius: 9px; }
+      .gx-tv-mini .gx-tv-frame { padding: 4px 4px 7px; border-radius: 7px; }
+      .gx-tv-stand { height: 9px; }
+    }
 </style>
   <link rel="stylesheet" href="assets/css/premium.css">
 </head>
@@ -771,36 +812,36 @@
       </div>
       <p class="gx-hint reveal reveal-delay-2"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="g.hint">Select a screen to view it full size.</span></p>
     </div>
-    <div class="gx-stage">
+    <div class="gx-stage gx-stage--tv">
       <div class="gx-glow" aria-hidden="true"></div>
       <figure class="gx-shot gx-desktop" data-lb="0" data-cursor="hand" tabindex="0" role="button">
-        <div class="gx-browser">
-          <div class="gx-bar"><span class="gx-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-url">SeyirciSkorboard.html</span><span class="gx-bar-sp" aria-hidden="true"></span></div>
-          <div class="gx-screen"><img src="assets/img/Tuz Desktop.webp" alt="TuzBoard — Spectator screen, volleyball: Çankırı Spor 8 – 22 Tuzbörü" loading="lazy" decoding="async"></div>
+        <div class="gx-tv">
+          <div class="gx-tv-frame"><div class="gx-screen"><img src="assets/img/Tuz TV Voleybol.webp" alt="TuzBoard spectator screen — volleyball, set 2: Çankırı Spor 8 – 22 Tuzbörü" loading="lazy" decoding="async"></div></div>
+          <span class="gx-tv-stand" aria-hidden="true"></span>
         </div>
         <span class="gx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
       </figure>
-      <figure class="gx-shot gx-phone" data-lb="2" data-cursor="hand" tabindex="0" role="button" data-parallax="0.06">
-        <div class="gx-phone-frame">
-          <span class="gx-island" aria-hidden="true"></span>
-          <div class="gx-screen"><img src="assets/img/Tuz Mobile.webp" alt="TuzBoard — Management panel on mobile, volleyball" loading="lazy" decoding="async"></div>
+      <figure class="gx-shot gx-tv-mini" data-lb="2" data-cursor="hand" tabindex="0" role="button" data-parallax="0.06">
+        <div class="gx-tv">
+          <div class="gx-tv-frame"><div class="gx-screen"><img src="assets/img/Tuz TV Survivor.webp" alt="TuzBoard spectator screen — Survivor winner: Tuzbörü wins 3 – 1" loading="lazy" decoding="async"></div></div>
+          <span class="gx-tv-stand" aria-hidden="true"></span>
         </div>
         <span class="gx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
       </figure>
     </div>
     <div class="gx-row">
-      <figure class="gx-shot gx-laptop reveal" data-lb="1" data-cursor="hand" tabindex="0" role="button">
-        <div class="gx-browser">
-          <div class="gx-bar"><span class="gx-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-url">YönetimSkorboard.html</span><span class="gx-bar-sp" aria-hidden="true"></span></div>
-          <div class="gx-screen"><img src="assets/img/Tuz Laptop.webp" alt="TuzBoard — Management panel, volleyball" loading="lazy" decoding="async"></div>
+      <figure class="gx-shot gx-tv-row reveal" data-lb="1" data-cursor="hand" tabindex="0" role="button">
+        <div class="gx-tv">
+          <div class="gx-tv-frame"><div class="gx-screen"><img src="assets/img/Tuz TV Futbol.webp" alt="TuzBoard spectator screen — football, second half: Tuz Kartalları 2 – 1 Çankırı Spor" loading="lazy" decoding="async"></div></div>
+          <span class="gx-tv-stand" aria-hidden="true"></span>
         </div>
         <span class="gx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
       </figure>
       <div class="gx-index reveal reveal-delay-1">
         <p class="gx-index-title" data-i18n="g.screens">Screens</p>
-        <button type="button" class="gx-item" data-lb="0"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d1">TV</span><span class="gx-item-n" data-i18n="g.n1">Spectator screen — volleyball</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
-        <button type="button" class="gx-item" data-lb="1"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-4h-17z"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d2">Laptop</span><span class="gx-item-n" data-i18n="g.n2">Management panel — volleyball</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
-        <button type="button" class="gx-item" data-lb="2"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d3">Mobile</span><span class="gx-item-n" data-i18n="g.n3">Panel with set control</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
+        <button type="button" class="gx-item" data-lb="0"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d1">TV</span><span class="gx-item-n" data-i18n="g.n1">Volleyball — live set</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
+        <button type="button" class="gx-item" data-lb="1"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d2">TV</span><span class="gx-item-n" data-i18n="g.n2">Football — second half clock</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
+        <button type="button" class="gx-item" data-lb="2"><span class="gx-item-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="gx-item-text"><span class="gx-item-d" data-i18n="g.d3">TV</span><span class="gx-item-n" data-i18n="g.n3">Survivor — winner screen</span></span><span class="gx-item-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></button>
       </div>
     </div>
   </div>
@@ -1156,11 +1197,11 @@
     "stat.sports":  "Kendi kuralları olan branş",
     "gallery.title":  "En arka sıradan bile okunur.",
     "g.d1":  "TV",
-    "g.n1":  "Seyirci ekranı — voleybol",
-    "g.d2":  "Laptop",
-    "g.n2":  "Yönetim paneli — voleybol",
-    "g.d3":  "Mobil",
-    "g.n3":  "Set kontrollü panel",
+    "g.n1":  "Voleybol — canlı set",
+    "g.d2":  "TV",
+    "g.n2":  "Futbol — ikinci yarı saati",
+    "g.d3":  "TV",
+    "g.n3":  "Survivor — kazanan ekranı",
     "challenge.heading":  "Canlı sporda donan bir ekrana yer yok.",
     "challenge.body":  "Maçlar baskı altında, canlı olarak ve sahada ne varsa o dizüstü ve TV ile — çoğu zaman internetsiz — skorlanıyor. Paneldeki her dokunuşun seyirciye anında ve doğru ulaşması gerekiyor.",
     "challenge.list":  "\u003cdiv class=\"cs-item\"\u003eYerel dosya olarak açıldığında bile iki pencere ya da cihaz arasında anlık senkronizasyon\u003c/div\u003e\u003cdiv class=\"cs-item\"\u003eHer yerel dosyayı ayrı köken sayıp normal mesajlaşmayı engelleyen tarayıcılar\u003c/div\u003e\u003cdiv class=\"cs-item\"\u003eBranşa göre farklı kurallar: devreler ve uzatma, setler ve tie-break, rauntlar ve uzatma raundu\u003c/div\u003e\u003cdiv class=\"cs-item\"\u003eSayfa yenilendiğinde ya da pencere kapandığında maç durumunu birebir geri getirmek\u003c/div\u003e\u003cdiv class=\"cs-item\"\u003eSıradan bir bilgisayarda kare düşürmeden 4K TV\u0027de zengin animasyonlar\u003c/div\u003e\u003cdiv class=\"cs-item\"\u003eOperatör için hızlı, hataya dayanıklı ve geri alınabilir skor girişi\u003c/div\u003e",
