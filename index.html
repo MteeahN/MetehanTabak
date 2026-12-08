@@ -600,6 +600,7 @@
       background: linear-gradient(135deg, rgba(232,192,122,0.1) 0%, rgba(80,100,180,0.08) 100%);
     }
     .project-card.featured .project-img { height: 260px; }
+    @media (min-width: 1025px) { .project-card--last { grid-column: 2; } }
     .project-img-inner {
       width: 100%; height: 100%;
       display: flex;
@@ -1499,6 +1500,27 @@
           <div style="font-size: 12px; color: var(--text-dim);">2026</div>
         </div>
       </div>
+      <div class="project-card project-card--last reveal">
+        <div class="project-img" style="height: 160px;">
+          <div class="project-img-inner">
+            <img src="assets/img/ReisCitiesBg.webp" loading="lazy" decoding="async" alt="Reis's Cities project image">
+          </div>
+          <div class="project-img-overlay"></div>
+          <span class="project-badge">Game</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Reis's Cities</div>
+          <div class="project-desc" data-i18n="proj.reis.desc">A 3D city-building simulation that runs in the browser: roads, zoning, utilities, traffic and public transport, drawn in a hand-sketched style.</div>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Three.js</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="ReisCities.html" class="project-link"><span data-i18n="proj.view">View</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <div style="font-size: 12px; color: var(--text-dim);">2026</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1702,10 +1724,10 @@ const heroObserver = new IntersectionObserver((entries) => {
     if (e.isIntersecting) {
       const run = (fn) => document.documentElement.classList.contains('is-ready') ? setTimeout(fn, 900) : document.addEventListener('mt:ready', () => setTimeout(fn, 900), { once: true });
       run(() => {
-        animateCounter(document.getElementById('count1'), 8);
+        animateCounter(document.getElementById('count1'), 9);
         animateCounter(document.getElementById('count2'), 2);
         animateCounter(document.getElementById('count3'), 98);
-        animateCounter(document.getElementById('fc1'), 8);
+        animateCounter(document.getElementById('fc1'), 9);
         animateCounter(document.getElementById('fc2'), 2);
       });
       heroObserver.disconnect();
@@ -1927,6 +1949,7 @@ heroObserver.observe(document.getElementById('hero'));
     "proj.imaret.desc": "An integrated ecosystem designed to streamline educational funding and community support, ensuring impactful delivery of aid to those who need it most.",
     "proj.hareket.desc": "A modern, responsive, and performance-focused institutional website designed to present training programs, strengthen digital presence, and streamline communication with students and parents.",
     "proj.tuz.desc": "The live scoreboard of the Çankırı Salt Festival: a synchronized operator panel and TV screen for football, volleyball and Survivor — rebuilt for 2026.",
+    "proj.reis.desc": "A 3D city-building simulation that runs in the browser: roads, zoning, utilities, traffic and public transport, drawn in a hand-sketched style.",
     "proj.yonder.desc": "A platform for buying and renting games, with a Windows Forms admin panel — redesigned and refactored in 2026 with live search and a single data-driven category page.",
     "proj.meydan.desc": "The website and management system of a shopping mall — brand directory, events and interactive floor plans with store-to-store directions.",
     "proj.caglar.desc": "A cinematic, scroll-driven storefront for a honey brand — seven animated scenes, a live cart, product comparison and a lab report section.",
@@ -2050,6 +2073,7 @@ heroObserver.observe(document.getElementById('hero'));
     "proj.imaret.desc": "Eğitim finansmanını ve toplum desteğini kolaylaştırmak için tasarlanmış, yardımın en çok ihtiyaç duyanlara ulaşmasını sağlayan entegre bir ekosistem.",
     "proj.hareket.desc": "Eğitim programlarını tanıtmak, dijital varlığı güçlendirmek ve öğrenci ile velilerle iletişimi kolaylaştırmak için tasarlanmış modern, duyarlı ve performans odaklı kurumsal web sitesi.",
     "proj.tuz.desc": "Çankırı Tuz Festivali'nin canlı skorbordu: futbol, voleybol ve Survivor için senkronize operatör paneli ve TV ekranı — 2026 için yeniden inşa edildi.",
+    "proj.reis.desc": "Tarayıcıda çalışan 3B şehir kurma simülasyonu: yollar, bölgeleme, altyapı, trafik ve toplu taşıma; elle çizilmiş bir üslupla.",
     "proj.meydan.desc": "Mağazadan mağazaya yol tarifi veren etkileşimli kat planları, marka rehberi ve etkinliklerle bir alışveriş merkezinin web sitesi ve yönetim sistemi.",
     "proj.caglar.desc": "Bir bal markası için kaydırmayla ilerleyen sinematik bir mağaza — yedi animasyonlu sahne, canlı sepet, ürün karşılaştırma ve analiz raporu bölümü.",
     "proj.adivinar.desc": "Günlük meydan okuma, sınırsız mod ve WebRTC ile sunucusuz online çok oyunculu moda sahip sayısal tahmin oyunu.",
